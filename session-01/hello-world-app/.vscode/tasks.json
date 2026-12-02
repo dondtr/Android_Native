@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "android: build",
+      "type": "shell",
+      "command": "./gradlew :app:assembleDebug",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "android: install",
+      "type": "shell",
+      "command": "adb install -r app/build/outputs/apk/debug/app-debug.apk",
+      "dependsOn": "android: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "android: run",
+      "type": "shell",
+      "command": "adb shell am force-stop vn.edu.course.helloworld && adb shell am start -n vn.edu.course.helloworld/.MainActivity",
+      "dependsOn": "android: install",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      // Build + install + launch paused on "Waiting For Debugger".
+      // Port-forward is done here because each launch may get a new PID.
+      "label": "android: install-wait",
+      "type": "shell",
+      "command": "adb shell am force-stop vn.edu.course.helloworld; adb shell am set-debug-app -w vn.edu.course.helloworld; adb shell am start -n vn.edu.course.helloworld/.MainActivity; sleep 2; PID=$(adb shell pidof vn.edu.course.helloworld); adb forward tcp:8700 jdwp:$PID",
+      "dependsOn": "android: install",
+      "problemMatcher": []
+    }
+  ]
+}

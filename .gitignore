@@ -1,0 +1,53 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.gradletasknamecache
+
+# Android / build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.log
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Local configuration (machine-specific paths)
+local.properties
+.gradle-local.properties
+
+# Signing material — never commit
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+
+# Generated / tooling
+lint/intermediates/
+lint/generated/
+lint/outputs/
+lint/tmp/
+output.json
+annotation_processor_list.txt
+resource_blame.txt
+
+# IntelliJ / Android Studio
+*.iml
+.idea/
+*.hprof
+out/
+
+# VS Code workspace state (settings/tasks/launch remain shareable)
+.vscode/*.log
+*.code-workspace
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

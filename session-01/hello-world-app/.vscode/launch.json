@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Attaches the VS Code Java debugger to the running app process over
+      // JDWP. The "android: install-wait" task starts the app in
+      // wait-for-debugger mode, so breakpoints set before F5 are hit.
+      "type": "java",
+      "name": "Android: attach to HelloWorld",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 8700,
+      "projectName": "app",
+      "preLaunchTask": "android: install-wait"
+    }
+  ]
+}
